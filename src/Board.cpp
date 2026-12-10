@@ -25,7 +25,7 @@ bool is_wall(Board const& board, Position const& pos) {
     // hors plateau = mur
     if(pos.x < 0 || pos.x >= board.width || pos.y < 0 || pos.y >= board.height){
         return true;
-    } else{
+    } else {
         return board.cells[pos.y][pos.x] == '#';
     }
 }
