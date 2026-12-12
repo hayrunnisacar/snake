@@ -4,24 +4,51 @@
 
 #include <terminal_ctrl.hpp>
 
+#include "Board.hpp"
+#include "Display.hpp"
+#include "Food.hpp"
+#include "Position.hpp"
+#include "Snake.hpp"
+
 int main() {
-    // Active le mode "raw" du terminal sous Linux et MacOS pour lire les touches sans appuyer sur Entrée. Sous Windows, ne fait rien car _getch() lit déjà les touches directement
-    // Ce mode raw est automatiquement désactivé à la fin du programme
+    //Linux et MacOS -> lire les touches sans appuyer sur Entrée
     terminal_ctrl::RawModeGuard raw_mode {};
     terminal_ctrl::save_default_attributes();
-
-    // Cache le curseur pour éviter les clignotements pendant le redessin.
+    // Curseur caché
     terminal_ctrl::set_cursor_visibility(false);
+
+
+    Board board{
+        create_board(20, 20)
+    };
+    Snake snake{
+        create_snake(Position{10, 10}, 3)
+    };
+    Food food{
+        spawn_food(board, snake)
+    };
+
 
     bool running {true};
 
     while (running) {
-        // Efface l'écran et replace le curseur en haut à gauche
         terminal_ctrl::clear_screen();
         terminal_ctrl::set_cursor_position(1, 1);
 
-        std::cout << "Snake template\n";
-        std::cout << "Appuyez sur Echap pour quitter\n";
+        //Mon plateau de jeu n'était pas correct quand le terminal était trop petit. Solution : "get_terminal_size"
+        unsigned int width {};
+        unsigned int height {};
+
+        if (terminal_ctrl::get_terminal_size(width, height)){
+            if (width < static_cast<unsigned int>(board.width) || height < static_cast<unsigned int>(board.height) + 3){
+                terminal_ctrl::set_cursor_position(1, 1);
+                std::cout << "Le terminal est trop petit (" << width << "x" << height << "). Agrandissez la fenetre.\n";
+                std::this_thread::sleep_for(std::chrono::milliseconds(100));
+                continue;
+            }
+        }
+
+        draw(board, snake, food);
 
         // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
