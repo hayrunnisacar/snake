@@ -61,8 +61,16 @@ int main() {
             }
         }
 
+        //Génération de food
+        bool eat {false};
+        if (next_head_position(snake) == food.position_food) {
+            eat = true;
+            snake.score += 1;
+            food = spawn_food(board, snake);
+        }
+
         // Déplace le serpent d'une case (pas encore de nourriture ici -> false)
-        move_snake(snake, false);
+        move_snake(snake, eat);
 
         draw(board, snake, food);
 
