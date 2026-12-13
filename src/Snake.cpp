@@ -53,3 +53,12 @@ void change_direction(Snake& snake, Direction new_direction){
     }
     snake.direction = new_direction;
 }
+
+bool snake_himself(Snake& snake){
+    for (int i {0}; i < static_cast<int>(snake.body.size()); ++i) {
+        if (snake.body[i] == next_head_position(snake)) {
+            return true;
+        }
+    }
+    return false;
+}

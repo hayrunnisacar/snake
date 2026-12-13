@@ -61,6 +61,12 @@ int main() {
             }
         }
 
+        //Colisions mur et lui meme
+        if (is_wall(board, next_head_position(snake)) || snake_himself(snake)){
+            running = false;
+            continue;
+        }
+
         //Génération de food
         bool eat {false};
         if (next_head_position(snake) == food.position_food) {

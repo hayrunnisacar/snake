@@ -25,3 +25,5 @@ Position next_head_position(Snake const& snake);
 void move_snake(Snake& snake, bool eat);
 
 void change_direction(Snake& snake, Direction new_direction);
+
+bool snake_himself(Snake& snake);
