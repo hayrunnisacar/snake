@@ -9,8 +9,7 @@ void draw(Board const& board, Snake const& snake, Food const& food){
     std::cout << "Score : " << snake.score;
 
     terminal_ctrl::set_cursor_position(1, 2);
-    std::cout << "Appuyez sur Echap pour quitter";
-    std::cout << std::flush;
+    std::cout << "Appuyez sur Echap pour quitter" << std::flush;
 
     for (int y {0}; y < board.height; ++y){
         terminal_ctrl::set_cursor_position(1, y + 3);
@@ -37,4 +36,13 @@ void draw(Board const& board, Snake const& snake, Food const& food){
         }
     }
     std::cout << std::flush;
+}
+
+void draw_game_over(int score){
+    terminal_ctrl::clear_screen();
+    terminal_ctrl::set_cursor_position(1, 1);
+
+    std::cout << "GAME OVER\n";
+    std::cout << "Votre score final : " << score << "\n";
+    std::cout << "Appuyez sur Echap pour quitter\n" << std::flush;
 }

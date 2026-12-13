@@ -84,6 +84,11 @@ int main() {
         std::this_thread::sleep_for(std::chrono::milliseconds(150));
     }
 
+    draw_game_over(snake.score);
+    while (terminal_ctrl::get_key_non_blocking() != terminal_ctrl::KeyCode::KEY_ESCAPE){
+        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+    }
+
     terminal_ctrl::restore_default_attributes();
     // Restaure le curseur et efface l'écran avant de quitter
     terminal_ctrl::set_cursor_visibility(true);
