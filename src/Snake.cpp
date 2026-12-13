@@ -26,3 +26,30 @@ Position next_head_position(Snake const& snake){
     }
     return head;
 }
+
+void move_snake(Snake& snake, bool eat) {
+    //Nouvelle position de la tete -> tout devant
+    snake.body.insert(snake.body.begin(), next_head_position(snake));
+
+    //Eat est faux ? Alors, on retire la queue (dernière case du tableau)
+    //Eat est vrai ? Alors, on garde la queue
+    if (!eat) {
+        snake.body.pop_back();
+    }
+}
+
+void change_direction(Snake& snake, Direction new_direction){
+    if (snake.direction == Direction::Up && new_direction == Direction::Down) {
+        return;
+    }
+    if (snake.direction == Direction::Right && new_direction == Direction::Left) {
+        return;
+    }
+    if (snake.direction == Direction::Down && new_direction == Direction::Up) {
+        return;
+    }
+    if (snake.direction == Direction::Left && new_direction == Direction::Right) {
+        return;
+    }
+    snake.direction = new_direction;
+}

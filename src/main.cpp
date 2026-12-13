@@ -28,7 +28,6 @@ int main() {
         spawn_food(board, snake)
     };
 
-
     bool running {true};
 
     while (running) {
@@ -48,17 +47,27 @@ int main() {
             }
         }
 
-        draw(board, snake, food);
-
-        // Vide toutes les touches en attente sans bloquer la boucle de jeu
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
                 running = false;
+            } else if (*key == terminal_ctrl::KeyCode::KEY_UP){
+                change_direction(snake, Direction::Up);
+            } else if (*key == terminal_ctrl::KeyCode::KEY_DOWN){
+                change_direction(snake, Direction::Down);
+            } else if (*key == terminal_ctrl::KeyCode::KEY_LEFT){
+                change_direction(snake, Direction::Left);
+            } else if (*key == terminal_ctrl::KeyCode::KEY_RIGHT){
+                change_direction(snake, Direction::Right);
             }
         }
 
+        // Déplace le serpent d'une case (pas encore de nourriture ici -> false)
+        move_snake(snake, false);
+
+        draw(board, snake, food);
+
         // Simule une frame avec une pause: ajustez la durée pour changer la vitesse du jeu
-        std::this_thread::sleep_for(std::chrono::milliseconds(100));
+        std::this_thread::sleep_for(std::chrono::milliseconds(150));
     }
 
     terminal_ctrl::restore_default_attributes();

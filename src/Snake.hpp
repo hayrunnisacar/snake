@@ -21,3 +21,7 @@ struct Snake {
 Snake create_snake(Position start_position, int initial_size);
 
 Position next_head_position(Snake const& snake);
+
+void move_snake(Snake& snake, bool eat);
+
+void change_direction(Snake& snake, Direction new_direction);
