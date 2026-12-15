@@ -11,18 +11,43 @@
 #include "Snake.hpp"
 
 int main() {
+    char choice {};
+
+    std::cout << "Bienvenue dans le jeu du Snake\n";
+    std::cout << "Choisissez la taille du plateau :\n";
+    std::cout << "1. Petit (15x15)\n";
+    std::cout << "2. Moyen (20x20)\n";
+    std::cout << "3. Grand (30x20)\n\n";
+
+    std::cout << "Écrivez le numéro du plateau souhaité (Si votre choix ne correspond à aucun des plateaux proposés, vous jouerez sur un plateau de 20x20) :\n";
+    std::cin >> choice;
+
+    Board board {};
+
+    switch (choice){
+        case '1':
+            board = create_board(15, 15);
+            break;
+        case '2':
+            board = create_board(20, 20);
+            break;
+        case '3':
+            board = create_board(30, 20);
+            break;
+        default:
+            board = create_board(20, 20);
+            break;
+    }
+
+
     //Linux et MacOS -> lire les touches sans appuyer sur Entrée
     terminal_ctrl::RawModeGuard raw_mode {};
     terminal_ctrl::save_default_attributes();
     // Curseur caché
     terminal_ctrl::set_cursor_visibility(false);
 
-
-    Board board{
-        create_board(20, 20)
-    };
     Snake snake{
-        create_snake(Position{10, 10}, 3)
+        create_snake(Position{board.width / 2, board.height / 2}, 3)
     };
     Food food{
         spawn_food(board, snake)
