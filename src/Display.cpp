@@ -16,23 +16,29 @@ void draw(Board const& board, Snake const& snake, Food const& food){
 
         for (int x {0}; x < board.width; ++x){
             Position position {x, y};
+
+            terminal_ctrl::ColorCode color {terminal_ctrl::ColorCode::WHITE};
+
             //y,x et non x,y car y->ligne et x->colonne
             char cell {board.cells[y][x]};
 
             if (food.position_food == position){
                 cell = '.';
+                color = terminal_ctrl::ColorCode::RED;
             }
             
             for (int i {1}; i < static_cast<int>(snake.body.size()); ++i){
                 if (snake.body[i] == position){
                     cell = 'o';
+                    color = terminal_ctrl::ColorCode::GREEN;
                 }
             }
             
             if (!snake.body.empty() && snake.body[0] == position){
                 cell = 'O';
-            }
-            std::cout << cell;
+                color = terminal_ctrl::ColorCode::LIGHTGREEN;
+            }            
+            std::cout << ansi_code_from_color_code(color) << cell;
         }
     }
     std::cout << std::flush;
