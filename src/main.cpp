@@ -13,7 +13,8 @@
 int main() {
     char choice {};
 
-    std::cout << "Bienvenue dans le jeu du Snake\n";
+    std::cout << "Bienvenue dans le jeu du Snake\n\n";
+    std::cout << "Vous pourrez jouer avec les touches flèches de votre clavier ou avec les touches z, q, s et d.\n\n";
     std::cout << "Choisissez la taille du plateau :\n";
     std::cout << "1. Petit (15x15)\n";
     std::cout << "2. Moyen (20x20)\n";
@@ -75,13 +76,13 @@ int main() {
         while (std::optional<terminal_ctrl::KeyCode> const key { terminal_ctrl::get_key_non_blocking() }) {
             if (*key == terminal_ctrl::KeyCode::KEY_ESCAPE) {
                 running = false;
-            } else if (*key == terminal_ctrl::KeyCode::KEY_UP){
+            } else if (*key == terminal_ctrl::KeyCode::KEY_UP || *key == terminal_ctrl::KeyCode::KEY_z){
                 change_direction(snake, Direction::Up);
-            } else if (*key == terminal_ctrl::KeyCode::KEY_DOWN){
+            } else if (*key == terminal_ctrl::KeyCode::KEY_DOWN || *key == terminal_ctrl::KeyCode::KEY_s){
                 change_direction(snake, Direction::Down);
-            } else if (*key == terminal_ctrl::KeyCode::KEY_LEFT){
+            } else if (*key == terminal_ctrl::KeyCode::KEY_LEFT || *key == terminal_ctrl::KeyCode::KEY_q){
                 change_direction(snake, Direction::Left);
-            } else if (*key == terminal_ctrl::KeyCode::KEY_RIGHT){
+            } else if (*key == terminal_ctrl::KeyCode::KEY_RIGHT || *key == terminal_ctrl::KeyCode::KEY_d){
                 change_direction(snake, Direction::Right);
             }
         }
